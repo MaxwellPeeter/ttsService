@@ -1,0 +1,130 @@
+# ============================================================
+# TTS Service Configuration
+# ============================================================
+
+# --- Model & Voice Storage Paths ---
+# HF_HUB_CACHE 建议通过环境变量设置，默认取此值
+hf_hub_cache: "$HOME/data/tts_models"
+
+# --- Engine Configurations ---
+engines:
+  default: kokoro
+  kokoro:
+    type: kokoro
+    repo_id: "hexgrad/Kokoro-82M"
+    device: "cuda"
+    use_fp16: false
+    # 启动时预加载的语种；空或省略 = 全部 9 语种
+    languages: ["a", "b", "j", "z"]
+    # 离线环境：指定本地模型路径; 有网络时留空即可
+    local_config_path: "$HOME/data/tts_models/hexgrad/Kokoro-82M/config.json"
+    local_model_path: "$HOME/data/tts_models/hexgrad/Kokoro-82M/kokoro-v1_0.pth"
+
+# --- Service Settings ---
+service:
+  host: "0.0.0.0"
+  port: 8765
+  # 最大文本长度（字符数）
+  max_text_length: 5000
+  # 是否启用流式接口
+  enable_streaming: true
+  # 流式传输时每个chunk的最大字符数
+  stream_chunk_size: 400
+
+# --- Logging ---
+logging:
+  level: "DEBUG"                    # DEBUG | INFO | WARNING | ERROR
+  format: "console"                # console (彩色终端) | json (结构化)
+  file:
+    enabled: true
+    dir: "$HOME/logs/tts-service"  # 日志目录
+    rotation: "midnight"           # midnight (每日) | H (每小时)
+    backup_count: 30               # 保留天数
+
+# --- Synthesis Cache ---
+cache:
+  backend: "redis"                 # redis | none
+  ttl: 86400                       # 24h in seconds
+  redis:
+    host: "10.130.200.131"
+    port: 6379
+    db: 0
+
+# --- Default Voice Mapping ---
+# 各语种的默认音色
+default_voices:
+  a: "af_heart"    # 美式英语
+  b: "bf_emma"     # 英式英语
+  e: "ef_dora"     # 西班牙语
+  f: "ff_siwis"    # 法语
+  h: "hf_alpha"    # 印地语
+  i: "if_sara"     # 意大利语
+  j: "jf_alpha"    # 日语
+  p: "pf_dora"     # 巴西葡萄牙语
+  z: "zf_xiaoxiao" # 中文普通话
+
+# --- Available Voices (from VOICES.md) ---
+available_voices:
+  a:  # American English
+    - af_heart
+    - af_alloy
+    - af_aoede
+    - af_bella
+    - af_jessica
+    - af_kore
+    - af_nicole
+    - af_nova
+    - af_river
+    - af_sarah
+    - af_sky
+    - am_adam
+    - am_echo
+    - am_eric
+    - am_fenrir
+    - am_liam
+    - am_michael
+    - am_onyx
+    - am_puck
+    - am_santa
+  b:  # British English
+    - bf_alice
+    - bf_emma
+    - bf_isabella
+    - bf_lily
+    - bm_daniel
+    - bm_fable
+    - bm_george
+    - bm_lewis
+  e:  # Spanish
+    - ef_dora
+    - em_alex
+    - em_santa
+  f:  # French
+    - ff_siwis
+  h:  # Hindi
+    - hf_alpha
+    - hf_beta
+    - hm_omega
+    - hm_psi
+  i:  # Italian
+    - if_sara
+    - im_nicola
+  j:  # Japanese
+    - jf_alpha
+    - jf_gongitsune
+    - jf_nezumi
+    - jf_tebukuro
+    - jm_kumo
+  p:  # Brazilian Portuguese
+    - pf_dora
+    - pm_alex
+    - pm_santa
+  z:  # Mandarin Chinese
+    - zf_xiaobei
+    - zf_xiaoni
+    - zf_xiaoxiao
+    - zf_xiaoyi
+    - zm_yunjian
+    - zm_yunxi
+    - zm_yunxia
+    - zm_yunyang

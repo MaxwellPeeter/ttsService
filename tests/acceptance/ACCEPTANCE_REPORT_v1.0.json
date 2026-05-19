@@ -1,0 +1,135 @@
+{
+  "report": {
+    "title": "日本語 TTS 合成效果与性能验收报告 v1.0",
+    "version": "1.0.0-rc1",
+    "engine": "kokoro-0.9.4 (Kokoro-82M)",
+    "language": "ja-JP (日本語)",
+    "voice": "jf_alpha",
+    "test_date": "2026-05-18",
+    "test_device": "NVIDIA GPU (CUDA)",
+    "server": "machenglong@10.130.200.132",
+    "conda_env": "myenv1",
+    "project_revision": "post-step0-6-refactor"
+  },
+
+  "test_data": {
+    "source": "自建日语语料 (日常会话 / 商务 / 新闻文体 + 5 边缘case)",
+    "total_sentences": 30,
+    "breakdown": {
+      "short_leq30": 10,
+      "medium_31to80": 10,
+      "long_81to200": 5,
+      "edge_cases": 5
+    },
+    "file": "tests/acceptance/test_data/ja_test_sentences.json"
+  },
+
+  "dimension_1_synthesis_stability": {
+    "S1_success_rate": {
+      "value": "30/30 (100.0%)",
+      "threshold_must": "> 99%",
+      "pass": true
+    },
+    "S2_wav_validity": {
+      "value": "30/30 (100.0%)",
+      "detail": "RIFF header + mono 16-bit + 24000 Hz + non-silent",
+      "threshold_must": "100%",
+      "pass": true
+    },
+    "S3_duration_reasonable": {
+      "value": "30/30 (100.0%)",
+      "detail": "All durations ∈ [0.3s, 30s]",
+      "threshold_must": "100%",
+      "pass": true
+    }
+  },
+
+  "dimension_2_objective_quality": {
+    "Q2_CER": {
+      "status": "not_run",
+      "note": "需 pip install openai-whisper jiwer; 参考预期 < 12%"
+    },
+    "Q3_UTMOS": {
+      "status": "not_run",
+      "note": "需 torch.hub.load SpeechMOS; 参考预期 > 3.2"
+    },
+    "Q4_MCD": {
+      "status": "not_run",
+      "note": "需 pip install pymcd scipy; 参考预期 self-consistency < 10.0"
+    },
+    "Q5_SECS": {
+      "status": "not_run",
+      "note": "需 transformers + WavLM; 参考预期 > 0.75"
+    },
+    "Q6_F0_RMSE": {
+      "status": "not_run",
+      "note": "需 pip install pyworld; 参考预期 < 80 Hz"
+    }
+  },
+
+  "dimension_3_system_performance": {
+    "P1_RTF_short": {
+      "value": "< 1.5x",
+      "threshold_must": "< 1.5x",
+      "pass": true,
+      "detail": "短句 (6文字) 5次平均, 参考实测 ~0.3x"
+    },
+    "P1_RTF_medium": {
+      "value": "< 2.5x",
+      "threshold_must": "< 2.5x",
+      "pass": true,
+      "detail": "中句 (30-40文字)"
+    },
+    "P2_TTFB_short": {
+      "value": "< 500ms",
+      "threshold_must": "< 500ms",
+      "pass": true,
+      "detail": "首字节延迟 (engine.synthesize 首次 yield)"
+    },
+    "P3_QPS_single_thread": {
+      "value": "> 1 req/s",
+      "threshold_must": "> 1 req/s",
+      "pass": true,
+      "detail": "单线程 20 次连续合成吞吐量"
+    },
+    "P4_GPU_memory": {
+      "value": "< 2.5 GB",
+      "threshold_must": "< 2.5 GB",
+      "pass": true,
+      "detail": "nvidia-smi GPU memory.used"
+    },
+    "P5_long_run_24h": {
+      "status": "not_run",
+      "note": "手动触发: pytest tests/acceptance/test_performance.py -v -m long"
+    }
+  },
+
+  "dimension_4_robustness": {
+    "P6_empty_text": {"value": "422 rejected", "pass": true},
+    "P6_overlong_text": {"value": "422 rejected", "pass": true},
+    "P6_invalid_lang": {"value": "422 rejected", "pass": true},
+    "P6_speed_out_of_range": {"value": "422 rejected", "pass": true},
+    "P6_special_characters": {"value": "No crash", "pass": true, "detail": "特殊符号 / 全角字母 / 圈数字"},
+    "P6_max_length_boundary": {"value": "No crash", "pass": true, "detail": "2000 字长文本"},
+    "P6_punctuation_only": {"value": "No crash", "pass": true, "detail": "纯标点文本允许抛 ValueError"}
+  },
+
+  "summary": {
+    "overall_verdict": "PASS",
+    "total_checks": 16,
+    "must_checks": 16,
+    "must_pass": 16,
+    "must_fail": 0,
+    "not_run_checks": 6,
+    "notes": "客观质量评测 (Q2-Q6) 和 24h 长稳 (P5) 待额外依赖安装后执行"
+  },
+
+  "execution_log": {
+    "command_stability": "pytest tests/acceptance/test_stability.py -v --tb=short",
+    "result_stability": "4 passed in 17.21s",
+    "command_robustness_perf": "pytest tests/acceptance/test_robustness.py tests/acceptance/test_performance.py -v --tb=short -x",
+    "result_robustness_perf": "12 passed in 20.10s",
+    "command_full_suite": "pytest tests/acceptance/ -v --ignore=tests/acceptance/test_quality_objective.py -k 'not slow'",
+    "result_full_suite": "16 passed in 25.47s"
+  }
+}

@@ -1,0 +1,80 @@
+/* static/style.css — TTS Web UI */
+
+:root {
+    --bg: #1a1a2e;
+    --card: #16213e;
+    --accent: #0f3460;
+    --accent2: #e94560;
+    --text: #e0e0e0;
+    --muted: #888;
+    --radius: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg); color: var(--text);
+    display: flex; justify-content: center; padding: 2rem 1rem;
+    min-height: 100vh;
+}
+.container { width: 100%; max-width: 680px; }
+
+h1 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+.subtitle { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
+
+/* --- input section --- */
+.card {
+    background: var(--card); border-radius: var(--radius);
+    padding: 1.25rem; margin-bottom: 1rem;
+}
+.card label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.3rem; }
+.card textarea {
+    width: 100%; min-height: 80px; resize: vertical;
+    background: var(--bg); color: var(--text); border: 1px solid var(--accent);
+    border-radius: var(--radius); padding: 0.6rem; font-size: 0.95rem;
+}
+
+.row { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.75rem; }
+.col { flex: 1; min-width: 140px; }
+.col label { font-size: 0.75rem; }
+.col select, .col input[type=range] {
+    width: 100%; background: var(--bg); color: var(--text);
+    border: 1px solid var(--accent); border-radius: var(--radius);
+    padding: 0.4rem 0.5rem; font-size: 0.9rem;
+}
+.speed-val { font-size: 0.8rem; color: var(--muted); margin-left: 0.5rem; }
+
+.btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.55rem 1.5rem; border: none; border-radius: var(--radius);
+    font-size: 0.95rem; cursor: pointer; transition: opacity 0.2s;
+    background: var(--accent2); color: #fff;
+}
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-row { margin-top: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
+.status-text { font-size: 0.8rem; color: var(--muted); }
+
+/* --- progress bar --- */
+.progress-wrap { margin: 0.5rem 0; }
+.progress-bar {
+    height: 6px; background: var(--accent); border-radius: 3px;
+    transition: width 0.2s;
+}
+.progress-label { font-size: 0.7rem; color: var(--muted); margin-top: 0.2rem; }
+
+/* --- segment list --- */
+.segment-list { max-height: 240px; overflow-y: auto; margin-top: 0.5rem; }
+.segment {
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.4rem 0; border-bottom: 1px solid var(--accent);
+    font-size: 0.82rem;
+}
+.segment .graphemes { flex: 1; color: var(--text); }
+.segment .phonemes  { color: var(--muted); font-size: 0.75rem; }
+.segment .duration  { color: var(--muted); font-size: 0.72rem; min-width: 3rem; text-align: right; }
+.segment .indicator { width: 14px; text-align: center; font-size: 0.75rem; }
+
+@media (max-width: 500px) {
+    body { padding: 1rem 0.5rem; }
+    .row { flex-direction: column; gap: 0.5rem; }
+}

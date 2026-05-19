@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTS Service</title>
+<link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>🔊 TTS Service</h1>
+    <p class="subtitle">多引擎文本转语音 · 流式合成 · 实时播放</p>
+
+    <!-- 输入区 -->
+    <div class="card">
+        <label for="text">文本</label>
+        <textarea id="text" placeholder="在此输入要合成的文本...">こんにちは、今日はいい天気ですね。</textarea>
+
+        <div class="row">
+            <div class="col">
+                <label for="lang">语种</label>
+                <select id="lang">
+                    <option value="a">🇺🇸 美式英语</option>
+                    <option value="b">🇬🇧 英式英语</option>
+                    <option value="j" selected>🇯🇵 日语</option>
+                    <option value="z">🇨🇳 中文普通话</option>
+                </select>
+            </div>
+            <div class="col">
+                <label for="voice">音色</label>
+                <select id="voice"></select>
+            </div>
+            <div class="col">
+                <label for="speed">语速 <span class="speed-val" id="speedLabel">1.0x</span></label>
+                <input type="range" id="speed" min="0.5" max="2.0" step="0.1" value="1.0">
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn" id="synthesizeBtn">🎙 合成播放</button>
+            <span class="status-text" id="status">就绪</span>
+        </div>
+    </div>
+
+    <!-- 播放区 -->
+    <div class="card" id="playCard" style="display:none">
+        <div class="progress-wrap">
+            <div class="progress-bar" id="progressBar" style="width:0%"></div>
+            <div class="progress-label" id="progressLabel"></div>
+        </div>
+        <div class="segment-list" id="segments"></div>
+    </div>
+</div>
+
+<script src="/ui/app.js"></script>
+</body>
+</html>
